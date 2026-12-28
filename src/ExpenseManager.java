@@ -33,6 +33,12 @@ public class ExpenseManager {
                 .sum();
     }
 
+    public double getTotalExpenses() {
+        return expenses.stream()
+                .mapToDouble(Expense::getAmount)
+                .sum();
+    }
+
     public void updateExpense(int id, String title, double amount, String category) {
         for (Expense expense : expenses) {
             if (expense.getId() == id) {
