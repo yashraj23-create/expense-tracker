@@ -6,6 +6,14 @@ public class ExpenseManager {
     private final List<Expense> expenses = new ArrayList<>();
     private int nextId = 1;
 
+    public List<Expense> searchExpenses(String keyword) {
+        return expenses.stream()
+                .filter(expense -> expense.getCategory()
+                        .toLowerCase()
+                        .contains(keyword.toLowerCase()))
+                .toList();
+    }
+
     public void addExpense(String title, double amount, String category) {
         if (title == null || title.isBlank() || amount <= 0) {
             throw new IllegalArgumentException("Invalid expense details");
