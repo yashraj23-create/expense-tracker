@@ -1,6 +1,7 @@
 import java.time.LocalDate;
 
 public class Expense {
+    private String neccessory;
     private int id;
     private String title;
     private double amount;
